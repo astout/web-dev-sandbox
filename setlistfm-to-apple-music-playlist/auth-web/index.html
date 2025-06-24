@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Music User Authentication</title>
+  <script src="https://js-cdn.music.apple.com/musickit/v1/musickit.js"></script>
+  <style>
+    html, body { height: 100%; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fafbfc;
+      color: #222;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    h1 { color: #fa233b; }
+    .token-box {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 1rem;
+      word-break: break-all;
+      margin: 1rem 0;
+      width: 90%;
+      max-width: 700px;
+      min-height: 4rem;
+      text-align: left;
+      font-family: monospace;
+      font-size: 1rem;
+      box-sizing: border-box;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    button {
+      background: #fa233b;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+    button:disabled { background: #ccc; }
+    .instructions { margin-bottom: 1rem; }
+    .copy-btn { margin-left: 1rem; }
+    #token-container { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    #sent-status { margin-top: 1rem; color: green; }
+  </style>
+</head>
+<body>
+  <h1>Apple Music User Authentication</h1>
+  <div class="instructions">
+    <p>Click the button below to sign in with your Apple Music account. After signing in, your Music User Token will be displayed and sent to the CLI automatically.</p>
+  </div>
+  <button id="auth-btn">Sign in with Apple Music</button>
+  <div id="token-container" style="display:none;">
+    <h2>Your Music User Token</h2>
+    <div class="token-box" id="user-token"></div>
+    <button class="copy-btn" id="copy-btn">Copy Token</button>
+    <span id="copy-status" style="margin-left:1rem;"></span>
+    <div id="sent-status"></div>
+  </div>
+  <script>
+    // TODO: Replace these with your actual values
+    const developerToken = 'REPLACE_WITH_DEVELOPER_TOKEN';
+    const musicKitConfig = {
+      developerToken: developerToken,
+      app: {
+        name: 'Setlist.fm to Apple Music Playlist',
+        build: '1.0.0'
+      }
+    };
+    document.getElementById('auth-btn').addEventListener('click', async () => {
+      try {
+        MusicKit.configure(musicKitConfig);
+        const music = MusicKit.getInstance();
+        await music.authorize();
+        const userToken = music.musicUserToken;
+        document.getElementById('user-token').textContent = userToken;
+        document.getElementById('token-container').style.display = '';
+        // Send token to server
+        fetch('/token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: userToken })
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.status === 'ok') {
+            document.getElementById('sent-status').textContent = 'Token sent to CLI! You may close this page.';
+          } else {
+            document.getElementById('sent-status').textContent = 'Failed to send token.';
+          }
+        })
+        .catch(() => {
+          document.getElementById('sent-status').textContent = 'Failed to send token.';
+        });
+      } catch (err) {
+        alert('Authentication failed: ' + err.message);
+      }
+    });
+    document.getElementById('copy-btn').addEventListener('click', () => {
+      const token = document.getElementById('user-token').textContent;
+      navigator.clipboard.writeText(token).then(() => {
+        document.getElementById('copy-status').textContent = 'Copied!';
+        setTimeout(() => document.getElementById('copy-status').textContent = '', 2000);
+      });
+    });
+  </script>
+</body>
+</html> 

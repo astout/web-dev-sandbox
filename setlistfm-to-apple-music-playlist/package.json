@@ -1,0 +1,22 @@
+{
+  "name": "setlistfm-to-apple-music-playlist",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.12.2",
+  "dependencies": {
+    "@fastify/static": "^8.2.0",
+    "chalk": "^5.4.1",
+    "dotenv": "^16.5.0",
+    "fastify": "^5.4.0",
+    "inquirer": "^12.6.3",
+    "jsonwebtoken": "^9.0.2",
+    "open": "^10.1.2"
+  }
+}

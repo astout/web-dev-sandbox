@@ -14,6 +14,10 @@ A personal portfolio website built with Next.js, and Tailwind CSS.
 
 Just checking this template out. Cloned from https://github.com/wendoj/portfolio.git.
 
+### [setlistfm-to-apple-music-playlist](setlistfm-to-apple-music-playlist)
+
+This is a simple CLI tool that creates an Apple Music playlist from a Setlist.fm setlist.
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

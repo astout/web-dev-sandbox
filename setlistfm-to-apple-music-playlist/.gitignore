@@ -1,0 +1,5 @@
+# Node modules
+node_modules
+.env
+# Apple private key files (do not commit)
+*.p8
