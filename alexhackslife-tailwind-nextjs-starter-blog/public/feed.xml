@@ -1,0 +1,24 @@
+
+  <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+      <title>Debbie Densley Memorial</title>
+      <link>//debbiedensley.everlife.link/blog</link>
+      <description>A collection of memories of Debbie Densley</description>
+      <language>en-us</language>
+      <managingEditor>astoutj@gmail.com (Everlife Media)</managingEditor>
+      <webMaster>astoutj@gmail.com (Everlife Media)</webMaster>
+      <lastBuildDate>Sat, 01 Oct 2022 20:23:00 GMT</lastBuildDate>
+      <atom:link href="//debbiedensley.everlife.link/feed.xml" rel="self" type="application/rss+xml"/>
+      
+  <item>
+    <guid>//debbiedensley.everlife.link/blog/intro-post</guid>
+    <title>Debbie Densley Memorial Site</title>
+    <link>//debbiedensley.everlife.link/blog/intro-post</link>
+    <description>A memorial site setup to remember and celebrate the life of Debbie Densley.</description>
+    <pubDate>Sat, 01 Oct 2022 20:23:00 GMT</pubDate>
+    <author>astoutj@gmail.com (Everlife Media)</author>
+    <category>site</category><category>admin</category>
+  </item>
+
+    </channel>
+  </rss>
